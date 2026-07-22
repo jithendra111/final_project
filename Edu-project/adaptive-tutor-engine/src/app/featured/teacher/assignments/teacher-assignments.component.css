@@ -1,0 +1,245 @@
+.assignments-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar-card {
+  padding: 0 1rem;
+}
+
+.toolbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 64px;
+  gap: 1rem;
+}
+
+.tabs-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.tab-link {
+  background: transparent;
+  border: none;
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 1.25rem 0;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.tab-link:hover {
+  color: var(--color-text);
+}
+
+.tab-link.active {
+  color: var(--color-primary);
+}
+
+.tab-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--color-primary);
+  border-radius: var(--border-radius-pill);
+}
+
+.course-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.select-sm {
+  padding: 0.4rem 2rem 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+/* Assignments Grid */
+.assignments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.assignment-item-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  transition: var(--transition-smooth);
+}
+
+.assignment-item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.assign-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.assign-title {
+  font-size: 1.15rem;
+  color: var(--color-text);
+}
+
+.assign-desc {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 60px;
+}
+
+.footer-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.stat-item {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.footer-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 1.5rem;
+  color: var(--color-text-muted);
+}
+
+/* Submissions Table & Roster layout */
+.roster-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.roster-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.roster-table th {
+  background-color: var(--color-bg);
+  padding: 1rem 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.roster-table td {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.roster-table tr:last-child td {
+  border-bottom: none;
+}
+
+.attachment-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.attachment-link:hover {
+  text-decoration: underline;
+}
+
+.empty-table-state {
+  text-align: center;
+  padding: 3rem 1.5rem !important;
+  color: var(--color-text-muted);
+}
+
+/* Grading Modal & summaries */
+.submission-summary {
+  background-color: var(--color-bg);
+  padding: 1rem;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.submission-summary p {
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+/* Form Styles */
+.form-group-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.flex-1 { flex: 1; }
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  .toolbar-content {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem 0;
+  }
+  
+  .tabs-nav {
+    justify-content: space-around;
+  }
+  
+  .tab-link {
+    padding: 0.75rem 0;
+  }
+  
+  .course-filter {
+    justify-content: space-between;
+  }
+  
+  .assignments-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-group-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

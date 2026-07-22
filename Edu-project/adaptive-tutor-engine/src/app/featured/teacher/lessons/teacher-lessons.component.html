@@ -1,0 +1,184 @@
+<div class="lessons-container animate-fade-in">
+  <!-- Selection Card -->
+  <div class="selection-card card">
+    <div class="selection-content">
+      <div class="form-group flex-1">
+        <label for="courseSelect" class="form-label select-label">Select Course to Manage:</label>
+        <select 
+          id="courseSelect"
+          class="form-input course-select"
+          [ngModel]="selectedCourseId()"
+          (ngModelChange)="onCourseChange($event)"
+        >
+          @for (course of courseService.courses(); track course.id) {
+            <option [value]="course.id">{{ course.title }}</option>
+          }
+        </select>
+      </div>
+      <button class="btn btn-primary action-btn" [disabled]="!selectedCourseId()" (click)="openCreateModal()">
+        <span>➕ Add New Lesson</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Lessons List -->
+  @if (selectedCourseId()) {
+    <div class="lessons-list-card card mt-md">
+      <h3 class="section-title">Lessons ({{ lessonsList().length }})</h3>
+      
+      <div class="lessons-grid mt-md">
+        @for (l of lessonsList(); track l.id; let idx = $index) {
+          <div class="lesson-item-card border-card">
+            <div class="lesson-header-row">
+              <span class="lesson-index font-semibold">Lesson {{ idx + 1 }}</span>
+              <span class="badge badge-primary">{{ l.duration }}</span>
+            </div>
+            
+            <h4 class="lesson-title mt-xs">{{ l.title }}</h4>
+            <p class="lesson-desc text-muted mt-xs">{{ l.description }}</p>
+            
+            @if (l.resources && l.resources.length > 0) {
+              <div class="resources-row mt-sm">
+                <span class="res-title text-xs font-semibold uppercase">Attachments:</span>
+                <div class="attachments-list mt-xs">
+                  @for (r of l.resources; track r.name) {
+                    <span class="attachment-badge">
+                      @if (r.type === 'PDF') { 📄 } @else { 🔗 } {{ r.name }}
+                    </span>
+                  }
+                </div>
+              </div>
+            }
+
+            <div class="lesson-card-actions mt-md pt-sm border-top">
+              <button class="btn btn-secondary btn-sm flex-1" (click)="openEditModal(l)">
+                ✏️ Edit
+              </button>
+              <button class="btn btn-danger btn-sm" (click)="deleteLesson(l.id)">
+                🗑️ Delete
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-lessons-state">
+            <p>No lessons added yet for this course. Click "Add New Lesson" above to get started.</p>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Lesson Modal -->
+  @if (isModalOpen()) {
+    <div class="modal-backdrop" (click)="closeModal()">
+      <div class="modal-card card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>{{ isEditMode() ? 'Edit Lesson Details' : 'Add New Lesson' }}</h3>
+          <button class="close-modal-btn" (click)="closeModal()">✕</button>
+        </div>
+        
+        <form (ngSubmit)="onSubmit()" class="modal-form mt-md">
+          <div class="form-group">
+            <label class="form-label" for="title">Lesson Title</label>
+            <input 
+              id="title" 
+              type="text" 
+              class="form-input" 
+              [ngModel]="lessonTitle()" 
+              (ngModelChange)="lessonTitle.set($event)"
+              name="title" 
+              placeholder="e.g. 5. Normalization Examples"
+              required
+            />
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group flex-1">
+              <label class="form-label" for="duration">Duration</label>
+              <input 
+                id="duration" 
+                type="text" 
+                class="form-input" 
+                [ngModel]="lessonDuration()" 
+                (ngModelChange)="lessonDuration.set($event)"
+                name="duration" 
+                placeholder="e.g. 15 mins"
+              />
+            </div>
+            
+            <div class="form-group flex-1">
+              <label class="form-label" for="video">Video URL (Mock)</label>
+              <input 
+                id="video" 
+                type="text" 
+                class="form-input" 
+                [ngModel]="lessonVideoUrl()" 
+                (ngModelChange)="lessonVideoUrl.set($event)"
+                name="video"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="description">Brief Description</label>
+            <textarea 
+              id="description" 
+              rows="2" 
+              class="form-input" 
+              [ngModel]="lessonDescription()" 
+              (ngModelChange)="lessonDescription.set($event)"
+              name="description"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="notes">Lesson Notes Handout</label>
+            <textarea 
+              id="notes" 
+              rows="3" 
+              class="form-input" 
+              [ngModel]="lessonNotes()" 
+              (ngModelChange)="lessonNotes.set($event)"
+              name="notes"
+              placeholder="Enter markdown or plain text notes for the student..."
+            ></textarea>
+          </div>
+
+          <!-- File Upload Actions Row -->
+          <div class="upload-section mt-md">
+            <span class="form-label">Upload Attachments (Mock)</span>
+            <div class="upload-buttons mt-xs">
+              <div class="upload-field">
+                <button type="button" class="btn btn-secondary btn-sm" (click)="triggerFileSelect('pdf')">
+                  📁 Select PDF Notes
+                </button>
+                @if (pdfFileName()) { <span class="uploaded-label text-xs mt-xs">📄 {{ pdfFileName() }}</span> }
+              </div>
+
+              <div class="upload-field">
+                <button type="button" class="btn btn-secondary btn-sm" (click)="triggerFileSelect('video')">
+                  🎥 Select Video file
+                </button>
+                @if (videoFileName()) { <span class="uploaded-label text-xs mt-xs">🎥 {{ videoFileName() }}</span> }
+              </div>
+
+              <div class="upload-field">
+                <button type="button" class="btn btn-secondary btn-sm" (click)="triggerFileSelect('notes')">
+                  📄 Select Text Handout
+                </button>
+                @if (notesFileName()) { <span class="uploaded-label text-xs mt-xs">📝 {{ notesFileName() }}</span> }
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer mt-lg">
+            <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="!lessonTitle().trim()">
+              {{ isEditMode() ? 'Save Changes' : 'Add Lesson' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,104 @@
+<div class="students-container animate-fade-in">
+  <div class="toolbar-wrapper card" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem;">
+    <div class="search-box">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input 
+        type="text" 
+        class="form-input search-input" 
+        placeholder="Search quiz questions..." 
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+      />
+    </div>
+    <button class="btn btn-primary" (click)="openAddModal()">＋ Add Question</button>
+  </div>
+
+  <div class="roster-card card mt-md">
+    <div class="table-responsive">
+      <table class="roster-table">
+        <thead>
+          <tr>
+            <th>Associated Lesson</th>
+            <th>Question</th>
+            <th>Correct Answer</th>
+            <th>Marks</th>
+            <th style="text-align: right;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (q of filteredQuizzes(); track q.quizId) {
+            <tr>
+              <td><span class="badge badge-success font-semibold" style="background-color: var(--color-primary-light); color: var(--color-primary);">{{ q.lesson?.lessonTitle || 'None' }}</span></td>
+              <td><span class="student-name font-semibold" style="max-width: 250px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ q.question }}</span></td>
+              <td><span class="badge badge-success font-semibold">{{ q.correctAnswer }}</span></td>
+              <td><span class="font-medium text-muted">{{ q.marks }} marks</span></td>
+              <td style="text-align: right;">
+                <button class="btn btn-secondary btn-sm" (click)="openEditModal(q)" style="margin-right: 0.5rem;">✏️ Edit</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteQuiz(q.quizId)" style="background-color: #e02424; color: white;">🗑️ Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty-table-state" style="text-align: center; padding: 2rem;">
+                <p>No quiz questions found matching the search criteria.</p>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  @if (isModalOpen()) {
+    <div class="modal-backdrop" (click)="closeModal()">
+      <div class="modal-card card" (click)="$event.stopPropagation()" style="max-width: 480px; width: 100%;">
+        <div class="modal-header">
+          <h3>{{ editingQuizId() ? 'Edit Question' : 'Add Question' }}</h3>
+          <button class="close-modal-btn" (click)="closeModal()">✕</button>
+        </div>
+        <form [formGroup]="quizForm" (ngSubmit)="onSubmit()" class="auth-form" style="margin-top: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Lesson</label>
+            <select formControlName="lessonId" class="form-input" style="background-color: white;">
+              @for (l of lessons(); track l.lessonId) {
+                <option [value]="l.lessonId">{{ l.lessonTitle }}</option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Question Text</label>
+            <input type="text" formControlName="question" class="form-input" placeholder="Enter question description"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Option A</label>
+            <input type="text" formControlName="optionA" class="form-input" placeholder="Option A"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Option B</label>
+            <input type="text" formControlName="optionB" class="form-input" placeholder="Option B"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Option C</label>
+            <input type="text" formControlName="optionC" class="form-input" placeholder="Option C"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Option D</label>
+            <input type="text" formControlName="optionD" class="form-input" placeholder="Option D"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correct Option Text</label>
+            <input type="text" formControlName="correctAnswer" class="form-input" placeholder="Must match one of the option texts exactly"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Marks</label>
+            <input type="number" formControlName="marks" class="form-input" placeholder="e.g. 10"/>
+          </div>
+          <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="quizForm.invalid">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

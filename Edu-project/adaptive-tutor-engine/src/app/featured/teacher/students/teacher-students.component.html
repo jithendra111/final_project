@@ -1,0 +1,158 @@
+<div class="students-container animate-fade-in">
+  <!-- Search Toolbar -->
+  <div class="toolbar-wrapper card">
+    <div class="search-box">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input 
+        type="text" 
+        class="form-input search-input" 
+        placeholder="Search students by name or email..." 
+        [(ngModel)]="searchQuery"
+      />
+    </div>
+  </div>
+
+  <!-- Students Roster Card -->
+  <div class="roster-card card mt-md">
+    <div class="table-responsive">
+      <table class="roster-table">
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Email Address</th>
+            <th>Enrolled Courses</th>
+            <th>Attendance</th>
+            <th>Avg Grade</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (s of filteredStudents(); track s.id) {
+            <tr>
+              <td>
+                <div class="student-name-cell">
+                  <div class="student-avatar-badge bg-primary-light">
+                    {{ s.name[0] }}
+                  </div>
+                  <div>
+                    <span class="student-name font-semibold">{{ s.name }}</span>
+                    <span class="student-joined text-xs text-muted">Enrolled since {{ s.joinDate }}</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="student-email text-muted">{{ s.email }}</span></td>
+              <td><span class="font-medium">{{ s.coursesEnrolledCount }} courses</span></td>
+              <td>
+                <div class="attendance-cell">
+                  <span class="attendance-val font-semibold">{{ s.attendancePercent }}%</span>
+                  <div class="progress-bar-mini">
+                    <div class="progress-fill" [style.width.%]="s.attendancePercent"></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge badge-success font-semibold">{{ s.averageGrade }}</span>
+              </td>
+              <td>
+                <button class="btn btn-secondary btn-sm" (click)="openDetailsModal(s)">
+                  🔎 View Profile
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty-table-state">
+                <p>No students found matching the search criteria.</p>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Student Details Modal -->
+  @if (isModalOpen(); as student) {
+    @if (selectedStudent(); as s) {
+      <div class="modal-backdrop" (click)="closeModal()">
+        <div class="modal-card card large" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <h3>Student Academic Profile</h3>
+            <button class="close-modal-btn" (click)="closeModal()">✕</button>
+          </div>
+
+          <div class="modal-body mt-md">
+            <!-- Student General Details -->
+            <div class="profile-summary-panel">
+              <div class="student-avatar-badge large bg-primary-light">
+                {{ s.name[0] }}
+              </div>
+              <div class="profile-info-block">
+                <h4>{{ s.name }}</h4>
+                <p class="text-sm text-muted">{{ s.email }} • {{ s.phone }}</p>
+                <p class="text-xs text-muted mt-xs">Member since {{ s.joinDate }}</p>
+              </div>
+            </div>
+
+            <!-- Attendance & Stats Control Row -->
+            <div class="stats-control-row mt-md">
+              <div class="stat-box border-box">
+                <span class="stat-lbl">Average Grade</span>
+                <span class="stat-val-big color-success">{{ s.averageGrade }}</span>
+              </div>
+              
+              <div class="stat-box border-box flex-2">
+                <span class="stat-lbl">Adjust Attendance (%)</span>
+                <div class="slider-control mt-xs">
+                  <input 
+                    type="range" 
+                    min="50" 
+                    max="100" 
+                    class="attendance-slider"
+                    [ngModel]="editAttendanceVal()" 
+                    (ngModelChange)="editAttendanceVal.set($event)"
+                  />
+                  <div class="slider-details mt-xs">
+                    <span class="font-bold">{{ editAttendanceVal() }}%</span>
+                    <button type="button" class="btn btn-primary btn-xs" (click)="saveAttendance()">
+                      Save Attendance
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Enrolled Courses & Progress -->
+            <div class="courses-progress-section mt-md">
+              <h4 class="sub-section-title">Course Progression</h4>
+              
+              <div class="progress-cards-list mt-sm">
+                @for (c of s.progressList; track c.courseId) {
+                  <div class="course-prog-item border-box">
+                    <div class="prog-item-header">
+                      <span class="course-title font-semibold">{{ c.courseTitle }}</span>
+                      <span class="badge badge-primary font-bold">Grade: {{ c.grade }}</span>
+                    </div>
+                    
+                    <div class="progress-details-row mt-xs">
+                      <span class="text-xs text-muted">Completion Progress:</span>
+                      <span class="font-bold text-sm">{{ c.progress }}%</span>
+                    </div>
+                    
+                    <div class="progress-bar-bg mt-xs">
+                      <div class="progress-bar-fill" [style.width.%]="c.progress"></div>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          
+          <div class="modal-footer mt-lg">
+            <button class="btn btn-secondary" (click)="closeModal()">Close Profile</button>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

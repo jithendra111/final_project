@@ -1,0 +1,177 @@
+<div class="dashboard-container animate-fade-in">
+  <!-- Welcome Banner -->
+  <div class="welcome-banner card">
+    <div class="welcome-text-side">
+      <h1>Welcome back, Professor! 👋</h1>
+      <p>Here is an overview of your courses, active tasks, and student learning updates.</p>
+    </div>
+    <div class="banner-graphic">
+      <!-- Minimalist Teacher SVG Illustration -->
+      <svg width="150" height="120" viewBox="0 0 150 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="75" cy="60" r="50" fill="rgba(1, 71, 173, 0.08)" />
+        <rect x="40" y="30" width="70" height="60" rx="8" fill="#0147AD" opacity="0.9" />
+        <rect x="48" y="38" width="54" height="44" fill="#FFFFFF" />
+        <!-- FD Diagram sketch on board -->
+        <path d="M58 55 H78" stroke="#0147AD" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="78,52 84,55 78,58" fill="#0147AD" />
+        <text x="68" y="48" fill="#0147AD" font-size="8" font-weight="bold">X → Y</text>
+        <circle cx="105" cy="85" r="10" fill="#22C55E" />
+        <path d="M101 85 L104 88 L109 82" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Statistics Grid -->
+  <div class="stats-grid mt-md">
+    <div class="card stat-card">
+      <div class="stat-icon-bg bg-primary">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">Total Students</span>
+        <h2 class="stat-value">{{ totalStudents() }}</h2>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon-bg bg-success">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3.5A2.5 2.5 0 0 1 6.5 1H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5z"/></svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">Total Courses</span>
+        <h2 class="stat-value">{{ totalCourses() }}</h2>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon-bg bg-warning">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">Active Courses</span>
+        <h2 class="stat-value">{{ activeCoursesCount() }}</h2>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon-bg bg-error">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">Pending Graded</span>
+        <h2 class="stat-value">{{ pendingAssignmentsCount() }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layout Main Grid (Left side: Chart/QuickActions; Right side: Upcoming/Activity) -->
+  <div class="dashboard-layout mt-md">
+    <div class="left-section">
+      <!-- Performance Analytics Chart Placeholder -->
+      <div class="card chart-card">
+        <h3 class="section-title">Student Performance Analytics</h3>
+        <p class="section-subtitle">Average score trends across core courses</p>
+        
+        <div class="chart-container-placeholder mt-md">
+          <div class="bar-chart-visual">
+            <div class="chart-bar" style="height: 85%">
+              <span class="bar-value">85%</span>
+              <span class="bar-label">DBMS</span>
+            </div>
+            <div class="chart-bar" style="height: 72%">
+              <span class="bar-value">72%</span>
+              <span class="bar-label">DSA</span>
+            </div>
+            <div class="chart-bar" style="height: 90%">
+              <span class="bar-value">90%</span>
+              <span class="bar-label">OS</span>
+            </div>
+            <div class="chart-bar" style="height: 65%">
+              <span class="bar-value">65%</span>
+              <span class="bar-label">ML</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card mt-md">
+        <h3 class="section-title">Quick Actions</h3>
+        <div class="quick-actions-grid mt-sm">
+          <a routerLink="/teacher/courses" class="quick-action-btn">
+            <span class="action-icon bg-primary-light">📚</span>
+            <span>Create Course</span>
+          </a>
+          <a routerLink="/teacher/lessons" class="quick-action-btn">
+            <span class="action-icon bg-success-light">➕</span>
+            <span>Add Lesson</span>
+          </a>
+          <a routerLink="/teacher/assignments" class="quick-action-btn">
+            <span class="action-icon bg-warning-light">📝</span>
+            <span>New Assignment</span>
+          </a>
+          <a routerLink="/teacher/quizzes" class="quick-action-btn">
+            <span class="action-icon bg-error-light">🎯</span>
+            <span>Publish Quiz</span>
+          </a>
+          <a routerLink="/teacher/notifications" class="quick-action-btn">
+            <span class="action-icon bg-secondary">📢</span>
+            <span>Announcement</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-section">
+      <!-- Upcoming Classes -->
+      <div class="card">
+        <h3 class="section-title font-semibold">Upcoming Classes</h3>
+        <div class="list-wrapper mt-sm">
+          @for (c of upcomingClasses; track c.title) {
+            <div class="list-item">
+              <div class="item-icon bg-primary-light">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="item-text">
+                <h4>{{ c.title }}</h4>
+                <p>{{ c.course }} • {{ c.time }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="card mt-md">
+        <h3 class="section-title font-semibold">Recent Activity</h3>
+        <div class="list-wrapper mt-sm">
+          @for (act of recentActivities; track act.text) {
+            <div class="list-item">
+              <div class="item-icon" 
+                   [class.bg-primary-light]="act.type === 'submission'"
+                   [class.bg-success-light]="act.type === 'quiz'"
+                   [class.bg-warning-light]="act.type === 'announcement'"
+              >
+                @switch (act.type) {
+                  @case ('submission') {
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  }
+                  @case ('announcement') {
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-warning)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/></svg>
+                  }
+                  @default {
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                  }
+                }
+              </div>
+              <div class="item-text">
+                <p class="font-medium">{{ act.text }}</p>
+                <span class="text-xs text-muted">{{ act.date }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

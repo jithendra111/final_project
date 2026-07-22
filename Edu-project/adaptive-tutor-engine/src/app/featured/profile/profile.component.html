@@ -1,0 +1,125 @@
+<div class="profile-container animate-fade-in">
+  @if (authService.currentUser(); as user) {
+    <div class="profile-layout-grid">
+      <div class="side-profile-panel">
+        <div class="card avatar-card">
+          <div class="profile-avatar-circle">
+            {{ user.name[0] }}
+          </div>
+          
+          <h2 class="profile-name-title mt-md">{{ user.name }}</h2>
+          <p class="profile-role-title">{{ user.role }}</p>
+          <span class="join-date mt-xs">Member since {{ user.joinDate }}</span>
+          
+          <div class="profile-actions-wrapper mt-md">
+            @if (!isEditing()) {
+              <button class="btn btn-secondary w-100" (click)="startEdit()">Edit Profile</button>
+            } @else {
+              <div class="edit-buttons-row">
+                <button class="btn btn-primary flex-1" (click)="saveProfile()">Save</button>
+                <button class="btn btn-secondary flex-1" (click)="cancelEdit()">Cancel</button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="main-profile-panel">
+        <div class="card info-card">
+          <h3 class="card-title">Personal Information</h3>
+          
+          <div class="info-form mt-md">
+            @if (!isEditing()) {
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">Full Name</span>
+                  <span class="info-value font-semibold">{{ user.name }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Email Address</span>
+                  <span class="info-value font-semibold">{{ user.email }}</span>
+                </div>
+                
+                <div class="info-item">
+                  <span class="info-label">Batch / Major</span>
+                  <span class="info-value font-semibold">{{ user.batch || 'Not specified' }}</span>
+                </div>
+              </div>
+            } @else {
+              <div class="edit-fields-grid">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-input" [(ngModel)]="editName" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email (Read Only)</label>
+                  <input type="text" class="form-input" [value]="user.email" disabled />
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Batch / Major</label>
+                  <input type="text" class="form-input" [(ngModel)]="editBatch" />
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="card achievements-card mt-md">
+          <h3 class="card-title">Achievements & Milestones</h3>
+          
+          <div class="achievements-grid mt-md">
+            @for (ach of achievements; track ach.name) {
+              <div class="achievement-item">
+                <div class="ach-icon-wrapper">
+                  @switch (ach.icon) {
+                    @case ('star') {
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    }
+                    @case ('award') {
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                    }
+                    @case ('calendar') {
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    }
+                  }
+                </div>
+                <div class="ach-details">
+                  <h4>{{ ach.name }}</h4>
+                  <p>{{ ach.desc }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="stats-cards-grid mt-md">
+          @for (st of stats; track st.label) {
+            <div class="card stat-profile-card">
+              <div class="sp-icon-wrapper">
+                @switch (st.icon) {
+                  @case ('clock') {
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  }
+                  @case ('check-square') {
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  }
+                  @case ('file-text') {
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                  }
+                  @case ('zap') {
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  }
+                }
+              </div>
+              <div class="sp-text">
+                <span class="sp-label">{{ st.label }}</span>
+                <span class="sp-value">{{ st.value }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

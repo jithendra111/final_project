@@ -1,0 +1,147 @@
+<div class="profile-container animate-fade-in">
+  @if (authService.currentUser(); as user) {
+    @if (successMessage()) {
+      <div class="alert alert-success mb-md">
+        {{ successMessage() }}
+      </div>
+    }
+
+    <div class="profile-layout-grid">
+      <!-- Left Panel: Avatar & Short Info -->
+      <div class="side-profile-panel">
+        <div class="card avatar-card">
+          <div class="profile-avatar-circle">
+            {{ user.name[0] }}
+          </div>
+          
+          <h2 class="profile-name-title mt-md">{{ user.name }}</h2>
+          <p class="profile-role-title">{{ user.role }}</p>
+          <span class="join-date mt-xs">Member since {{ user.joinDate }}</span>
+          
+          <div class="profile-actions-wrapper mt-md">
+            @if (!isEditing()) {
+              <button class="btn btn-secondary w-100" (click)="startEdit()">Edit Profile</button>
+            } @else {
+              <div class="edit-buttons-row">
+                <button class="btn btn-primary flex-1" (click)="saveProfile()">Save</button>
+                <button class="btn btn-secondary flex-1" (click)="cancelEdit()">Cancel</button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Personal Details & Security -->
+      <div class="main-profile-panel">
+        <!-- Personal Information -->
+        <div class="card info-card">
+          <h3 class="card-title">Personal Information</h3>
+          
+          <div class="info-form mt-md">
+            @if (!isEditing()) {
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">Full Name</span>
+                  <span class="info-value font-semibold">{{ user.name }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Email Address</span>
+                  <span class="info-value font-semibold">{{ user.email }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Phone Number</span>
+                  <span class="info-value font-semibold">{{ user.phone || 'Not specified' }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Department / Faculty</span>
+                  <span class="info-value font-semibold">{{ user.batch || 'Not specified' }}</span>
+                </div>
+              </div>
+            } @else {
+              <div class="edit-fields-grid">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-input" [(ngModel)]="editName" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email (Read Only)</label>
+                  <input type="text" class="form-input" [value]="user.email" disabled />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number</label>
+                  <input type="text" class="form-input" [(ngModel)]="editPhone" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Department / Faculty</label>
+                  <input type="text" class="form-input" [(ngModel)]="editBatch" />
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Security / Password change -->
+        <div class="card mt-md">
+          <h3 class="card-title">Update Password</h3>
+          <p class="section-subtitle">Ensure your account is using a secure password</p>
+
+          @if (errorMessage()) {
+            <div class="alert alert-error mt-sm">
+              {{ errorMessage() }}
+            </div>
+          }
+
+          <form (ngSubmit)="changePassword()" class="password-form mt-md">
+            <div class="form-group">
+              <label class="form-label" for="currentPass">Current Password</label>
+              <input 
+                id="currentPass" 
+                type="password" 
+                class="form-input" 
+                [ngModel]="currentPassword()" 
+                (ngModelChange)="currentPassword.set($event)"
+                name="currentPass" 
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            <div class="form-group-row">
+              <div class="form-group flex-1">
+                <label class="form-label" for="newPass">New Password</label>
+                <input 
+                  id="newPass" 
+                  type="password" 
+                  class="form-input" 
+                  [ngModel]="newPassword()" 
+                  (ngModelChange)="newPassword.set($event)"
+                  name="newPass" 
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+
+              <div class="form-group flex-1">
+                <label class="form-label" for="confirmPass">Confirm New Password</label>
+                <input 
+                  id="confirmPass" 
+                  type="password" 
+                  class="form-input" 
+                  [ngModel]="confirmPassword()" 
+                  (ngModelChange)="confirmPassword.set($event)"
+                  name="confirmPass" 
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-md" [disabled]="!currentPassword() || !newPassword() || !confirmPassword()">
+              Update Password
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+</div>

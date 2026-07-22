@@ -1,0 +1,95 @@
+<div class="notifications-container animate-fade-in">
+  <div class="notif-split-layout">
+    <!-- Left panel: Broadcast Form -->
+    <div class="card broadcast-card">
+      <h3 class="section-title">New Announcement</h3>
+      <p class="section-subtitle">Broadcast a message directly to students' dashboards</p>
+
+      @if (successMessage()) {
+        <div class="alert alert-success mt-sm">
+          {{ successMessage() }}
+        </div>
+      }
+
+      <form (ngSubmit)="onSendAnnouncement()" class="broadcast-form mt-md">
+        <div class="form-group">
+          <label for="audience" class="form-label">Target Audience / Course</label>
+          <select 
+            id="audience" 
+            class="form-input" 
+            [ngModel]="annCourseType()" 
+            (ngModelChange)="annCourseType.set($event)"
+            name="audience"
+          >
+            <option value="All">All Enrolled Students</option>
+            @for (course of courseService.courses(); track course.id) {
+              <option [value]="course.id">Students of {{ course.title }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="title" class="form-label">Announcement Title</label>
+          <input 
+            id="title" 
+            type="text" 
+            class="form-input" 
+            [ngModel]="annTitle()" 
+            (ngModelChange)="annTitle.set($event)"
+            name="title" 
+            placeholder="e.g. Schedule Change: Lecture tomorrow"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="message" class="form-label">Message Content</label>
+          <textarea 
+            id="message" 
+            rows="5" 
+            class="form-input" 
+            [ngModel]="annMessage()" 
+            (ngModelChange)="annMessage.set($event)"
+            name="message" 
+            placeholder="Write the announcement body here..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mt-md" [disabled]="!annTitle().trim() || !annMessage().trim()">
+          📢 Broadcast Announcement
+        </button>
+      </form>
+    </div>
+
+    <!-- Right panel: History -->
+    <div class="card history-card">
+      <h3 class="section-title">Broadcast History</h3>
+      <p class="section-subtitle">Record of previously sent messages</p>
+
+      <div class="history-scroll-list mt-md">
+        @for (item of notifService.announcements(); track item.id) {
+          <div class="history-item-card border-box mt-sm">
+            <div class="history-header">
+              <span class="badge" 
+                    [class.badge-primary]="item.type === 'Database Systems'"
+                    [class.badge-warning]="item.type === 'Data Structures & Algorithms'"
+                    [class.badge-success]="item.type === 'All'"
+              >
+                {{ item.targetCourseTitle }}
+              </span>
+              <span class="text-xs text-muted">{{ item.date }}</span>
+            </div>
+            
+            <h4 class="history-title font-semibold mt-xs">{{ item.title }}</h4>
+            <p class="history-msg text-muted mt-xs">{{ item.message }}</p>
+          </div>
+        } @empty {
+          <div class="empty-history-state mt-lg text-center text-muted">
+            <p>No announcements broadcasted yet.</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

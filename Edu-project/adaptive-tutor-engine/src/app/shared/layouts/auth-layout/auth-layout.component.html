@@ -1,0 +1,127 @@
+<div class="auth-wrapper">
+  <!-- Left Side: Hero Section -->
+  <div class="auth-hero" [class.theme-student]="currentTheme() === 'student'" [class.theme-teacher]="currentTheme() === 'teacher'" [class.theme-admin]="currentTheme() === 'admin'">
+    <div class="hero-content">
+      <!-- Minimalist Logo -->
+      <div class="hero-logo">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="6" fill="#FFFFFF" />
+          <path d="M12 5L4 9L12 13L20 9L12 5Z" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6 10.5V14.5C6 15.5 8.7 17.5 12 17.5C15.3 17.5 18 15.5 18 14.5V10.5" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="hero-logo-text">TutorEngine</span>
+      </div>
+
+      <div class="hero-text">
+        @if (currentTheme() === 'student') {
+          <h1>Learn Smarter.<br>Achieve Better.</h1>
+          <p>Adaptive learning with AI guidance for your success.</p>
+        } @else if (currentTheme() === 'teacher') {
+          <h1>Teach Smarter.<br>Inspire Better.</h1>
+          <p>Empower your teaching journey with AI insights.</p>
+        } @else {
+          <h1>Manage Smarter.<br>Control Better.</h1>
+          <p>Maintain oversight and drive educational excellence.</p>
+        }
+      </div>
+
+      <!-- Inline SVG Illustrations -->
+      <div class="hero-illustration">
+        @if (currentTheme() === 'student') {
+          <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="auto">
+            <circle cx="200" cy="150" r="100" fill="rgba(255, 255, 255, 0.08)" />
+            <rect x="100" y="220" width="200" height="10" rx="3" fill="#DCDCDC" opacity="0.3"/>
+            <rect x="130" y="160" width="140" height="80" rx="4" fill="#1F2937"/>
+            <rect x="138" y="168" width="124" height="64" fill="#0147AD" opacity="0.8"/>
+            <rect x="180" y="240" width="40" height="15" fill="#9CA3AF"/>
+            <ellipse cx="200" cy="255" rx="35" ry="5" fill="#4B5563"/>
+            <path d="M170 180 C150 180 140 210 140 240 L260 240 C260 210 250 180 230 180 Z" fill="#6B7280" opacity="0.9"/>
+            <circle cx="200" cy="140" r="22" fill="#FBCFE8"/>
+            <path d="M185 125 C190 120 210 120 215 125 C222 130 220 145 220 145 C220 145 210 135 200 135 C190 135 180 145 180 145 Z" fill="#111827"/>
+            <circle cx="193" cy="140" r="1.5" fill="#111827"/>
+            <circle cx="207" cy="140" r="1.5" fill="#111827"/>
+            <path d="M197 148 Q200 152 203 148" stroke="#111827" stroke-width="1.5" stroke-linecap="round"/>
+            <g transform="translate(60, 80) rotate(-15)">
+              <rect width="45" height="30" rx="3" fill="#FFFFFF" />
+              <rect x="4" y="4" width="37" height="2" fill="var(--color-primary)" />
+              <rect x="4" y="10" width="25" height="2" fill="#E5E7EB" />
+              <rect x="4" y="16" width="30" height="2" fill="#E5E7EB" />
+            </g>
+            <g transform="translate(290, 90) rotate(10)">
+              <rect width="50" height="40" rx="6" fill="#FFFFFF" />
+              <path d="M10 30 L20 20 L30 25 L40 10" stroke="var(--color-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="40" cy="10" r="3" fill="var(--color-success)"/>
+            </g>
+          </svg>
+        } @else if (currentTheme() === 'teacher') {
+          <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="auto">
+            <circle cx="200" cy="150" r="100" fill="rgba(255, 255, 255, 0.08)" />
+            <circle cx="200" cy="110" r="26" fill="#FCD34D" />
+            <rect x="182" y="104" width="16" height="10" rx="2" stroke="#111827" stroke-width="2" fill="none" />
+            <rect x="202" y="104" width="16" height="10" rx="2" stroke="#111827" stroke-width="2" fill="none" />
+            <line x1="198" y1="109" x2="202" y2="109" stroke="#111827" stroke-width="2" />
+            <path d="M170 105 C170 75 230 75 230 105 L230 125 L170 125 Z" fill="#4B5563" />
+            <path d="M150 155 C150 155 160 250 200 250 C240 250 250 155 250 155 Z" fill="#047857" />
+            <path d="M185 155 L200 185 L215 155 Z" fill="#FFFFFF" />
+            <rect x="175" y="175" width="40" height="50" rx="3" fill="#3B82F6" transform="rotate(-5, 175, 175)" />
+            <rect x="180" y="185" width="30" height="4" fill="#FFFFFF" transform="rotate(-5, 175, 175)" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="auto">
+            <circle cx="200" cy="150" r="100" fill="rgba(255, 255, 255, 0.08)" />
+            <circle cx="200" cy="110" r="28" fill="#FBCFE8" />
+            <path d="M172 100 C175 85 225 85 228 100 L228 108 L172 108 Z" fill="#111827" />
+            <path d="M145 160 C145 160 155 255 200 255 C245 255 255 160 255 160 Z" fill="#4C1D95" />
+            <path d="M190 160 L210 160 L205 200 L195 200 Z" fill="#EF4444" />
+            <path d="M185 160 L200 180 L215 160 Z" fill="#FFFFFF" />
+            <path d="M145 180 C165 200 235 200 255 180" stroke="#311066" stroke-width="12" stroke-linecap="round" fill="none" />
+          </svg>
+        }
+      </div>
+
+      <!-- Features at the bottom -->
+      <div class="hero-features" style="display: flex; gap: 1.25rem; margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.5rem;">
+        <div class="feature-item" style="display: flex; align-items: center; gap: 0.75rem; flex: 1;">
+          <div class="feature-icon" style="background: rgba(255,255,255,0.1); width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #FFFFFF;">
+              <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.44 2.5 2.5 0 0 1 0-3.12 3 3 0 0 1 0-3.88 2.5 2.5 0 0 1 0-3.12A2.5 2.5 0 0 1 9.5 2Z"/>
+              <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.44 2.5 2.5 0 0 0 0-3.12 3 3 0 0 0 0-3.88 2.5 2.5 0 0 0 0-3.12A2.5 2.5 0 0 0 14.5 2Z"/>
+            </svg>
+          </div>
+          <div class="feature-text">
+            <span style="font-weight: 700; display: block; font-size: 0.85rem; line-height: 1.2;">AI Powered</span>
+            <span style="font-size: 0.75rem; opacity: 0.8; display: block; line-height: 1.2;">Smart learning</span>
+          </div>
+        </div>
+        <div class="feature-item" style="display: flex; align-items: center; gap: 0.75rem; flex: 1;">
+          <div class="feature-icon" style="background: rgba(255,255,255,0.1); width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #FFFFFF;">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+          </div>
+          <div class="feature-text">
+            <span style="font-weight: 700; display: block; font-size: 0.85rem; line-height: 1.2;">Personalized</span>
+            <span style="font-size: 0.75rem; opacity: 0.8; display: block; line-height: 1.2;">Learn at own pace</span>
+          </div>
+        </div>
+        <div class="feature-item" style="display: flex; align-items: center; gap: 0.75rem; flex: 1;">
+          <div class="feature-icon" style="background: rgba(255,255,255,0.1); width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #FFFFFF;">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="feature-text">
+            <span style="font-weight: 700; display: block; font-size: 0.85rem; line-height: 1.2;">Secure</span>
+            <span style="font-size: 0.75rem; opacity: 0.8; display: block; line-height: 1.2;">Data is safe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side: Content Area (RouterOutlet) -->
+  <div class="auth-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

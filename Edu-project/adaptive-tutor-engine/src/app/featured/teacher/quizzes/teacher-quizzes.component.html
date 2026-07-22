@@ -1,0 +1,333 @@
+<div class="quizzes-container animate-fade-in">
+  <div class="main-layout-split">
+    <!-- Left Panel: Quiz List & Statistics -->
+    <div class="left-split-panel">
+      <!-- Toolbar -->
+      <div class="toolbar-card card">
+        <div class="search-actions">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input 
+              type="text" 
+              class="form-input search-input" 
+              placeholder="Search quizzes..." 
+              [(ngModel)]="searchQuery"
+            />
+          </div>
+          <button class="btn btn-primary" (click)="openQuizModal()">
+            <span>➕ Create Quiz</span>
+          </button>
+        </div>
+
+        <div class="course-filter-row mt-sm">
+          <label for="courseSelect" class="filter-label">Course:</label>
+          <select 
+            id="courseSelect" 
+            class="form-input select-sm"
+            [ngModel]="selectedCourseId()"
+            (ngModelChange)="selectedCourseId.set($event)"
+          >
+            <option value="all">All Courses</option>
+            @for (c of courseService.courses(); track c.id) {
+              <option [value]="c.id">{{ c.title }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- Statistics Dashboard Placeholder -->
+      <div class="card stat-dashboard mt-md">
+        <h3 class="section-title">Quiz Performance Stats</h3>
+        <p class="text-xs text-muted">Aggregated statistics for published quizzes</p>
+        <div class="stats-row mt-sm">
+          <div class="stat-bubble border-box">
+            <span class="stat-lbl">Average Score</span>
+            <span class="stat-val font-bold text-lg">78%</span>
+          </div>
+          <div class="stat-bubble border-box">
+            <span class="stat-lbl">Quizzes Published</span>
+            <span class="stat-val font-bold text-lg">1</span>
+          </div>
+          <div class="stat-bubble border-box">
+            <span class="stat-lbl">Active Takers</span>
+            <span class="stat-val font-bold text-lg">4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz List Card -->
+      <div class="card mt-md quizzes-list-card">
+        <div class="table-responsive">
+          <table class="roster-table">
+            <thead>
+              <tr>
+                <th>Quiz Info</th>
+                <th>Questions</th>
+                <th>Time Limit</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (q of filteredQuizzes(); track q.id) {
+                <tr [class.selected-row]="selectedQuiz()?.id === q.id">
+                  <td>
+                    <div class="quiz-info-cell">
+                      <span class="quiz-title font-semibold">{{ q.title }}</span>
+                      <span class="course-title-sub text-xs text-muted">{{ q.courseTitle }}</span>
+                    </div>
+                  </td>
+                  <td><span class="font-medium">{{ q.questionsCount }} MCQs</span></td>
+                  <td><span class="font-medium">{{ q.timeLimitMinutes }} mins</span></td>
+                  <td>
+                    <span class="badge" 
+                          [class.badge-warning]="!q.isPublished"
+                          [class.badge-success]="q.isPublished"
+                    >
+                      {{ q.isPublished ? 'Published' : 'Draft' }}
+                    </span>
+                  </td>
+                  <td>
+                    <div class="actions-row">
+                      <button class="btn btn-secondary btn-sm-action" (click)="manageQuestions(q)">
+                        ⚙️ Questions
+                      </button>
+                      <button class="btn btn-secondary btn-sm-action" (click)="togglePublish(q.id)">
+                        {{ q.isPublished ? '⏸️ Draft' : '🚀 Publish' }}
+                      </button>
+                      <button class="btn btn-danger btn-sm-action" (click)="deleteQuiz(q.id)">
+                        🗑️
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="empty-table-state">
+                    <p>No quizzes found matching the criteria.</p>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Questions Manager -->
+    @if (selectedQuiz(); as quiz) {
+      <div class="right-split-panel card animate-slide-in">
+        <div class="panel-header border-bottom pb-sm">
+          <div class="panel-header-text">
+            <h3>Manage Questions</h3>
+            <p class="text-xs text-muted">{{ quiz.title }}</p>
+          </div>
+          <button class="close-panel-btn" (click)="closeQuestionsPanel()">✕</button>
+        </div>
+
+        <div class="questions-actions mt-md">
+          <button class="btn btn-primary w-100" (click)="openQuestionModal()">
+            <span>➕ Add MCQ Question</span>
+          </button>
+        </div>
+
+        <!-- Questions List -->
+        <div class="questions-scroll-list mt-md">
+          @for (quest of quiz.questions; track quest.id) {
+            <div class="question-item-card border-box mt-sm">
+              <div class="quest-item-header">
+                <span class="quest-number font-semibold">Q{{ quest.id }}</span>
+                <button class="delete-quest-btn" (click)="deleteQuestion(quest.id)" title="Delete Question">
+                  🗑️
+                </button>
+              </div>
+              <p class="quest-text font-medium mt-xs">{{ quest.text }}</p>
+              
+              <ul class="quest-options-list mt-sm">
+                @for (opt of quest.options; track opt; let idx = $index) {
+                  <li class="option-row" [class.correct-option]="quest.correctAnswerIndex === idx">
+                    <span class="option-letter font-bold">{{ ['A','B','C','D'][idx] }}.</span>
+                    <span class="option-text">{{ opt }}</span>
+                    @if (quest.correctAnswerIndex === idx) {
+                      <span class="correct-tick font-bold">✓ Correct</span>
+                    }
+                  </li>
+                }
+              </ul>
+            </div>
+          } @empty {
+            <div class="empty-questions-state mt-lg text-center text-muted">
+              <p>No questions added to this quiz yet. Click "Add MCQ Question" to add one.</p>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Create Quiz Modal -->
+  @if (isQuizModalOpen()) {
+    <div class="modal-backdrop" (click)="closeQuizModal()">
+      <div class="modal-card card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>Create New Quiz</h3>
+          <button class="close-modal-btn" (click)="closeQuizModal()">✕</button>
+        </div>
+
+        <form (ngSubmit)="onQuizSubmit()" class="modal-form mt-md">
+          <div class="form-group">
+            <label class="form-label" for="title">Quiz Title</label>
+            <input 
+              id="title" 
+              type="text" 
+              class="form-input" 
+              [ngModel]="quizTitle()" 
+              (ngModelChange)="quizTitle.set($event)"
+              name="title" 
+              placeholder="e.g. Normalization Quiz"
+              required
+            />
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group flex-1">
+              <label class="form-label" for="courseSelectModal">Course</label>
+              <select 
+                id="courseSelectModal" 
+                class="form-input"
+                [ngModel]="quizCourseId()"
+                (ngModelChange)="quizCourseId.set($event)"
+                name="courseId"
+              >
+                @for (c of courseService.courses(); track c.id) {
+                  <option [value]="c.id">{{ c.title }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-group flex-1">
+              <label class="form-label" for="timeLimit">Time Limit (mins)</label>
+              <input 
+                id="timeLimit" 
+                type="number" 
+                class="form-input" 
+                [ngModel]="quizTimeLimit()" 
+                (ngModelChange)="quizTimeLimit.set($event)"
+                name="timeLimit"
+              />
+            </div>
+          </div>
+
+          <div class="modal-footer mt-lg">
+            <button type="button" class="btn btn-secondary" (click)="closeQuizModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="!quizTitle().trim()">
+              Create Quiz
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Add Question Modal -->
+  @if (isQuestionModalOpen()) {
+    <div class="modal-backdrop" (click)="closeQuestionModal()">
+      <div class="modal-card card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>Add MCQ Question</h3>
+          <button class="close-modal-btn" (click)="closeQuestionModal()">✕</button>
+        </div>
+
+        <form (ngSubmit)="onQuestionSubmit()" class="modal-form mt-md">
+          <div class="form-group">
+            <label class="form-label" for="questText">Question Prompt</label>
+            <textarea 
+              id="questText" 
+              rows="2" 
+              class="form-input" 
+              [ngModel]="questionText()" 
+              (ngModelChange)="questionText.set($event)"
+              name="questText"
+              placeholder="Enter the question text here..."
+              required
+            ></textarea>
+          </div>
+
+          <!-- Options Inputs -->
+          <div class="form-group">
+            <label class="form-label">Multiple-Choice Options</label>
+            <div class="options-inputs mt-xs">
+              <div class="opt-row">
+                <span class="opt-lbl">A:</span>
+                <input 
+                  type="text" 
+                  class="form-input flex-1" 
+                  [ngModel]="optA()" 
+                  (ngModelChange)="optA.set($event)"
+                  name="optA" 
+                  required
+                />
+              </div>
+              <div class="opt-row mt-xs">
+                <span class="opt-lbl">B:</span>
+                <input 
+                  type="text" 
+                  class="form-input flex-1" 
+                  [ngModel]="optB()" 
+                  (ngModelChange)="optB.set($event)"
+                  name="optB" 
+                  required
+                />
+              </div>
+              <div class="opt-row mt-xs">
+                <span class="opt-lbl">C:</span>
+                <input 
+                  type="text" 
+                  class="form-input flex-1" 
+                  [ngModel]="optC()" 
+                  (ngModelChange)="optC.set($event)"
+                  name="optC" 
+                  required
+                />
+              </div>
+              <div class="opt-row mt-xs">
+                <span class="opt-lbl">D:</span>
+                <input 
+                  type="text" 
+                  class="form-input flex-1" 
+                  [ngModel]="optD()" 
+                  (ngModelChange)="optD.set($event)"
+                  name="optD" 
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group mt-md">
+            <label class="form-label" for="correctOption">Select Correct Answer</label>
+            <select 
+              id="correctOption" 
+              class="form-input"
+              [ngModel]="correctOptionIdx()"
+              (ngModelChange)="correctOptionIdx.set($event)"
+              name="correctOption"
+            >
+              <option [value]="0">Option A</option>
+              <option [value]="1">Option B</option>
+              <option [value]="2">Option C</option>
+              <option [value]="3">Option D</option>
+            </select>
+          </div>
+
+          <div class="modal-footer mt-lg">
+            <button type="button" class="btn btn-secondary" (click)="closeQuestionModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="!questionText().trim() || !optA().trim() || !optB().trim() || !optC().trim() || !optD().trim()">
+              Add Question
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

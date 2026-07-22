@@ -1,0 +1,119 @@
+<div class="settings-container animate-fade-in">
+  @if (successMessage()) {
+    <div class="alert alert-success mb-md">
+      {{ successMessage() }}
+    </div>
+  }
+
+  <div class="settings-layout-grid">
+    <!-- Preferences & Theme -->
+    <div class="card settings-card">
+      <h3 class="card-title">General Preferences</h3>
+      <p class="section-subtitle">Manage theme options and localized language</p>
+
+      <div class="settings-group mt-md">
+        <span class="settings-label">Color Theme</span>
+        <div class="theme-buttons-row mt-xs">
+          <button 
+            type="button" 
+            class="theme-btn" 
+            [class.active]="theme() === 'light'"
+            (click)="setTheme('light')"
+          >
+            ☀️ Light Mode
+          </button>
+          <button 
+            type="button" 
+            class="theme-btn" 
+            [class.active]="theme() === 'dark'"
+            (click)="setTheme('dark')"
+          >
+            🌙 Dark Mode (Placeholder)
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-group mt-md">
+        <label for="lang" class="settings-label">Language Preference</label>
+        <select 
+          id="lang" 
+          class="form-input mt-xs" 
+          [ngModel]="language()" 
+          (ngModelChange)="language.set($event)"
+        >
+          <option value="en">English (US)</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-primary mt-lg" (click)="saveSettings()">
+        Save Preferences
+      </button>
+    </div>
+
+    <!-- Notification Switches -->
+    <div class="card settings-card">
+      <h3 class="card-title">Notification Settings</h3>
+      <p class="section-subtitle">Toggle email updates and dashboard alerts</p>
+
+      <div class="switches-list mt-md">
+        <div class="switch-item">
+          <div class="switch-text">
+            <h4>Email Announcements</h4>
+            <p>Receive weekly statistics of student activities and course enrolments.</p>
+          </div>
+          <input 
+            type="checkbox" 
+            class="switch-checkbox" 
+            [ngModel]="emailNotif()" 
+            (ngModelChange)="emailNotif.set($event)"
+          />
+        </div>
+
+        <div class="switch-item mt-md">
+          <div class="switch-text">
+            <h4>Grading Alerts</h4>
+            <p>Get notified as soon as a student submits a course assignment.</p>
+          </div>
+          <input 
+            type="checkbox" 
+            class="switch-checkbox" 
+            [ngModel]="gradingNotif()" 
+            (ngModelChange)="gradingNotif.set($event)"
+          />
+        </div>
+
+        <div class="switch-item mt-md">
+          <div class="switch-text">
+            <h4>System Broadcasts</h4>
+            <p>Notify me about system maintenance announcements and updates.</p>
+          </div>
+          <input 
+            type="checkbox" 
+            class="switch-checkbox" 
+            [ngModel]="annNotif()" 
+            (ngModelChange)="annNotif.set($event)"
+          />
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary mt-lg" (click)="saveSettings()">
+        Save Notifications
+      </button>
+    </div>
+
+    <!-- Account Actions -->
+    <div class="card settings-card col-span-2">
+      <h3 class="card-title">Account Administration</h3>
+      <p class="section-subtitle">Session management and authentication actions</p>
+
+      <div class="account-actions-row mt-md">
+        <button type="button" class="btn btn-danger" (click)="logout()">
+          🚪 Log Out of Teacher Portal
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

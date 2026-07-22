@@ -1,0 +1,274 @@
+<div class="assignments-container animate-fade-in">
+  <!-- Top Bar Filter & Tabs -->
+  <div class="toolbar-card card">
+    <div class="toolbar-content">
+      <div class="tabs-nav">
+        <button class="tab-link" [class.active]="activeTab() === 'Assignments'" (click)="setTab('Assignments')">
+          📋 Assignments Board
+        </button>
+        <button class="tab-link" [class.active]="activeTab() === 'Submissions'" (click)="setTab('Submissions')">
+          📥 Student Submissions
+        </button>
+      </div>
+
+      <div class="course-filter">
+        <label for="courseSelect" class="filter-label">Filter Course:</label>
+        <select 
+          id="courseSelect" 
+          class="form-input select-sm"
+          [ngModel]="selectedCourseId()"
+          (ngModelChange)="selectedCourseId.set($event)"
+        >
+          <option value="all">All Courses</option>
+          @for (c of courseService.courses(); track c.id) {
+            <option [value]="c.id">{{ c.title }}</option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 1: Assignments List -->
+  @if (activeTab() === 'Assignments') {
+    <div class="action-row mt-md">
+      <button class="btn btn-primary" (click)="openCreateModal()">
+        <span>➕ Create New Assignment</span>
+      </button>
+    </div>
+
+    <div class="assignments-grid mt-md">
+      @for (a of filteredAssignments(); track a.id) {
+        <div class="card assignment-item-card">
+          <div class="assign-header">
+            <span class="badge badge-primary">{{ a.courseTitle }}</span>
+            <span class="text-xs text-muted font-bold">Marks: {{ a.totalMarks }}</span>
+          </div>
+
+          <h3 class="assign-title mt-sm">{{ a.title }}</h3>
+          <p class="assign-desc text-muted mt-xs">{{ a.description }}</p>
+
+          <div class="assign-footer mt-md pt-sm border-top">
+            <div class="footer-stats">
+              <span class="stat-item">📅 Due: <strong>{{ a.dueDate }}</strong></span>
+              <span class="stat-item">📥 Submissions: <strong>{{ a.submissionsCount }}</strong></span>
+            </div>
+            
+            <div class="footer-actions mt-sm">
+              <button class="btn btn-secondary btn-sm flex-1" (click)="setTab('Submissions')">
+                Grade submissions
+              </button>
+              <button class="btn btn-danger btn-sm" (click)="deleteAssignment(a.id)">
+                🗑️
+              </button>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state card">
+          <p>No assignments created yet for this course selection.</p>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Tab 2: Submissions List -->
+  @if (activeTab() === 'Submissions') {
+    <div class="card roster-card mt-md">
+      <div class="table-responsive">
+        <table class="roster-table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Assignment</th>
+              <th>Date Submitted</th>
+              <th>Attachment</th>
+              <th>Status</th>
+              <th>Grade</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of filteredSubmissions(); track s.id) {
+              <tr>
+                <td><span class="font-semibold">{{ s.studentName }}</span></td>
+                <td><span class="text-sm font-medium">{{ s.assignmentTitle }}</span></td>
+                <td><span class="text-xs text-muted">{{ s.submissionDate }}</span></td>
+                <td>
+                  <a href="javascript:void(0)" class="attachment-link font-medium">
+                    📁 {{ s.attachmentName }}
+                  </a>
+                </td>
+                <td>
+                  <span class="badge" 
+                        [class.badge-warning]="s.status === 'Pending'"
+                        [class.badge-success]="s.status === 'Graded'"
+                  >
+                    {{ s.status }}
+                  </span>
+                </td>
+                <td><span class="font-bold">{{ s.grade || '—' }}</span></td>
+                <td>
+                  <button class="btn btn-secondary btn-sm" (click)="openGradeModal(s)">
+                    ✏️ {{ s.status === 'Graded' ? 'Edit Grade' : 'Grade Submission' }}
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="empty-table-state">
+                  <p>No student submissions found matching the criteria.</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+
+  <!-- Create Assignment Modal -->
+  @if (isCreateModalOpen()) {
+    <div class="modal-backdrop" (click)="closeCreateModal()">
+      <div class="modal-card card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>Create New Assignment</h3>
+          <button class="close-modal-btn" (click)="closeCreateModal()">✕</button>
+        </div>
+
+        <form (ngSubmit)="onCreateSubmit()" class="modal-form mt-md">
+          <div class="form-group">
+            <label class="form-label" for="title">Assignment Title</label>
+            <input 
+              id="title" 
+              type="text" 
+              class="form-input" 
+              [ngModel]="assignTitle()" 
+              (ngModelChange)="assignTitle.set($event)"
+              name="title" 
+              placeholder="e.g. Relational Calculus Practice"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="description">Instructions / Description</label>
+            <textarea 
+              id="description" 
+              rows="3" 
+              class="form-input" 
+              [ngModel]="assignDescription()" 
+              (ngModelChange)="assignDescription.set($event)"
+              name="description"
+            ></textarea>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group flex-1">
+              <label class="form-label" for="courseSelectModal">Course</label>
+              <select 
+                id="courseSelectModal" 
+                class="form-input"
+                [ngModel]="assignCourseId()"
+                (ngModelChange)="assignCourseId.set($event)"
+                name="courseId"
+              >
+                @for (c of courseService.courses(); track c.id) {
+                  <option [value]="c.id">{{ c.title }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-group flex-1">
+              <label class="form-label" for="marks">Total Marks</label>
+              <input 
+                id="marks" 
+                type="number" 
+                class="form-input" 
+                [ngModel]="assignTotalMarks()" 
+                (ngModelChange)="assignTotalMarks.set($event)"
+                name="totalMarks"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="dueDate">Due Date</label>
+            <input 
+              id="dueDate" 
+              type="date" 
+              class="form-input" 
+              [ngModel]="assignDueDate()" 
+              (ngModelChange)="assignDueDate.set($event)"
+              name="dueDate"
+            />
+          </div>
+
+          <div class="modal-footer mt-lg">
+            <button type="button" class="btn btn-secondary" (click)="closeCreateModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="!assignTitle().trim()">
+              Publish Assignment
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Grading Modal -->
+  @if (isGradeModalOpen()) {
+    @if (selectedSubmission(); as sub) {
+      <div class="modal-backdrop" (click)="closeGradeModal()">
+        <div class="modal-card card" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <h3>Grade Assignment Submission</h3>
+            <button class="close-modal-btn" (click)="closeGradeModal()">✕</button>
+          </div>
+
+          <div class="modal-body mt-md">
+            <div class="submission-summary border-box">
+              <p><strong>Student:</strong> {{ sub.studentName }}</p>
+              <p><strong>Assignment:</strong> {{ sub.assignmentTitle }}</p>
+              <p><strong>File:</strong> <span class="color-primary font-semibold">📁 {{ sub.attachmentName }}</span></p>
+            </div>
+
+            <form (ngSubmit)="onGradeSubmit()" class="modal-form mt-md">
+              <div class="form-group">
+                <label class="form-label" for="grade">Grade / Score</label>
+                <input 
+                  id="grade" 
+                  type="text" 
+                  class="form-input" 
+                  [ngModel]="gradeVal()" 
+                  (ngModelChange)="gradeVal.set($event)"
+                  name="grade" 
+                  placeholder="e.g. 45/50 or A"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="feedback">Teacher Feedback</label>
+                <textarea 
+                  id="feedback" 
+                  rows="3" 
+                  class="form-input" 
+                  [ngModel]="feedbackVal()" 
+                  (ngModelChange)="feedbackVal.set($event)"
+                  name="feedback"
+                  placeholder="Provide guidance or corrections..."
+                ></textarea>
+              </div>
+
+              <div class="modal-footer mt-lg">
+                <button type="button" class="btn btn-secondary" (click)="closeGradeModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary" [disabled]="!gradeVal().trim()">
+                  Submit Grade
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

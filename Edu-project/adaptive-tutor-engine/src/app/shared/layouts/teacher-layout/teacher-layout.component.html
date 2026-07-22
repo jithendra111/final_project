@@ -1,0 +1,193 @@
+<div class="layout-wrapper" (click)="closeOverlays()">
+  <!-- Desktop Sidebar -->
+  <aside 
+    class="sidebar" 
+    [class.collapsed]="isSidebarCollapsed()"
+    [class.mobile-open]="isMobileDrawerOpen()"
+  >
+    <div class="sidebar-header">
+      <app-logo [size]="isSidebarCollapsed() ? 32 : 36" [showText]="!isSidebarCollapsed()" [darkText]="false"></app-logo>
+      <button class="mobile-close-btn" (click)="toggleMobileDrawer()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a routerLink="/teacher/dashboard" routerLinkActive="active" class="nav-item">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            <span class="nav-label">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/teacher/courses" routerLinkActive="active" class="nav-item">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3.5A2.5 2.5 0 0 1 6.5 1H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5z"/></svg>
+            <span class="nav-label">Courses</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/teacher/lessons" routerLinkActive="active" class="nav-item">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span class="nav-label">Lessons</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/teacher/students" routerLinkActive="active" class="nav-item">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="nav-label">Students</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/teacher/assignments" routerLinkActive="active" class="nav-item">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span class="nav-label">Assignments</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/teacher/quizzes" routerLinkActive="active" class="nav-item">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            <span class="nav-label">Quizzes</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/teacher/notifications" routerLinkActive="active" class="nav-item">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span class="nav-label">Notifications</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/teacher/profile" routerLinkActive="active" class="nav-item">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="nav-label">Profile</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/teacher/settings" routerLinkActive="active" class="nav-item">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="nav-label">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button (click)="logout()" class="nav-item logout-btn">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        <span class="nav-label">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Overlay -->
+  @if (isMobileDrawerOpen()) {
+    <div class="mobile-overlay" (click)="toggleMobileDrawer()"></div>
+  }
+
+  <!-- Main Body Content -->
+  <div class="main-body" [class.collapsed-sidebar]="isSidebarCollapsed()">
+    <!-- Top Navbar -->
+    <header class="navbar">
+      <div class="navbar-left">
+        <!-- Hamburger for Mobile -->
+        <button class="menu-toggle-btn mobile-only" (click)="toggleMobileDrawer(); $event.stopPropagation()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <!-- Collapse Toggle for Desktop -->
+        <button class="menu-toggle-btn desktop-only" (click)="toggleSidebar()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            @if (isSidebarCollapsed()) {
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            } @else {
+              <path d="M19 12h-14M12 5l-7 7 7 7"/>
+            }
+          </svg>
+        </button>
+        <h2 class="navbar-title">{{ pageTitle() }}</h2>
+      </div>
+
+      <div class="navbar-right">
+        <!-- Greeting -->
+        <span class="welcome-text">Hi, {{ authService.currentUser()?.name?.split(' ')?.[0] || 'Teacher' }}!</span>
+
+        <!-- Notifications -->
+        <div class="navbar-action-wrapper">
+          <button class="navbar-action-btn" (click)="toggleNotifications($event)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            @if (hasUnreadNotifications()) {
+              <span class="notification-badge"></span>
+            }
+          </button>
+
+          <!-- Dropdown -->
+          @if (isNotificationDropdownOpen()) {
+            <div class="dropdown-menu notification-dropdown" (click)="$event.stopPropagation()">
+              <div class="dropdown-header">
+                <h3>Notifications</h3>
+                <button (click)="markAllAsRead()" class="btn-text font-sm">Mark all as read</button>
+              </div>
+              <ul class="dropdown-list">
+                @for (item of notifications(); track item.id) {
+                  <li class="dropdown-item" [class.unread]="item.unread">
+                    <div class="notification-content">
+                      <p>{{ item.text }}</p>
+                      <span class="notification-time">{{ item.time }}</span>
+                    </div>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <!-- Avatar Dropdown -->
+        <div class="navbar-action-wrapper">
+          <button class="avatar-btn" (click)="toggleProfileDropdown($event)">
+            <div class="avatar-circle">
+              {{ authService.currentUser()?.name?.[0] || 'T' }}
+            </div>
+          </button>
+
+          @if (isProfileDropdownOpen()) {
+            <div class="dropdown-menu profile-dropdown" (click)="$event.stopPropagation()">
+              <div class="dropdown-header user-header">
+                <div class="avatar-circle large">
+                  {{ authService.currentUser()?.name?.[0] || 'T' }}
+                </div>
+                <div>
+                  <h4 class="user-name">{{ authService.currentUser()?.name }}</h4>
+                  <span class="user-email">{{ authService.currentUser()?.email }}</span>
+                </div>
+              </div>
+              <ul class="dropdown-list border-top">
+                <li>
+                  <a routerLink="/teacher/profile" class="dropdown-item link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    My Profile
+                  </a>
+                </li>
+                <li>
+                  <a routerLink="/teacher/settings" class="dropdown-item link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Settings
+                  </a>
+                </li>
+                <li>
+                  <button (click)="logout()" class="dropdown-item link logout border-top-dashed w-100">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                    Logout
+                  </button>
+                </li>
+              </ul>
+            </div>
+          }
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Router Outlet -->
+    <main class="content-container">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
